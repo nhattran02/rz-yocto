@@ -13,6 +13,8 @@ Currently the following boards and MPUs are supported:
 - Board: RZT2H Evaluation Board Kit / MPU: R9A09G077 (RZ/T2H)
 - Board: RZN2H Evaluation Board Kit / MPU: R9A09G087 (RZ/N2H)
 - Board: RZV2N Evaluation Kit / MPU: R9A09G056 (RZ/V2N)
+- Board: RZG3L SMARC Evaluation Kit / MPU: R9A08G046 (RZ/G3L)
+- Board: RZT2N Evaluation Board Kit / MPU: R9A07G076 (RZ/T2N)
 
 ## Patches
 
@@ -25,8 +27,9 @@ This layer (compatible with Yocto Scarthgap) depends on the following specific r
 **poky:**
 - URL: `https://git.yoctoproject.org/poky`
 - Branch: `scarthgap`
-- Revision: `ae2d52758fc2fcb0ed996aa234430464ebf4b310`
-- (Tag: `scarthgap-5.0.11`)
+- Revision: `7e8674996b0164b07e56bc066d0fba790e627061`
+- (Tag: `scarthgap-5.0.14`)
+- Cherry-pick commit 80593d0ce1 e6cbef9080 e380eea705 bf7d623729 3bcac51eb2 fb693aab03
 
 **meta-arm:**
 - URL: `https://git.yoctoproject.org/meta-arm`
@@ -37,12 +40,12 @@ This layer (compatible with Yocto Scarthgap) depends on the following specific r
 **meta-openembedded:**
 - URL: `https://github.com/openembedded/meta-openembedded.git`
 - Branch: `scarthgap`
-- Revision: `c29a18fa39ede952f3f6108ec007c1906e2d9a0d`
+- Revision: `89a01c3d9ad1f8fce6aeb4dd0e694cfa28d42099`
 
 **meta-virtualization (for Docker):**
 - URL: `https://git.yoctoproject.org/git/meta-virtualization`
 - Branch: `scarthgap`
-- Revision: `02f72c96bf9acd0bd3ae0463f482bce8feabe749`
+- Revision: `17ac21e7d7f6f40a87618b22278b63bcfa14dbf2`
 
 ## Build Instructions
 
@@ -65,23 +68,21 @@ alongside poky, meta-arm, etc. (e.g., $WORK/meta-rz-features).
 Currently, Scarthgap can support 3 different versions is VLP v4.0.x, VLP v5.0.x and BSP Plus with below information.
 
 **1. VLP v4.0.x (kernel v6.1-cip):**
-| VLP Version | Tag        | Target                        |Notes           |
-| :---------- | :--------- | :---------                    |:-------------- |
-| 4.0.0       | BSP-v4.0.0 | RZ/G2L,LC                     |Initial version |
-| 4.0.1       | BSP-v4.0.1 | RZ/G2L,LC,UL, RZ/V2L, RZ/G3S  |                |
-
-In the branch "scarthgap/rz", RZ/G3E, RZ/V2H devices are also supported.
+| VLP Version | Tag       | Target                        |Notes           |
+| :---------- | :-------- | :---------                    |:-------------- |
+| 4.0.0       | BSP-4.0.0 | RZ/G2L,LC                     |Initial version |
+| 4.0.1       | BSP-4.0.1 | RZ/G2L,LC,UL, RZ/V2L, RZ/G3S  |                |
+| 4.0.2       | BSP-4.0.2 | RZ/G2L,LC,UL, RZ/V2L, RZ/G3S, RZ/V2H, RZ/V2N, RZ/G3E  |                |
 
 **2. VLP v5.0.x (kernel v6.12-cip):**
-| VLP Version | Tag        | Target          |Notes           |
-| :---------- | :--------- | :---------      |:-------------- |
-| 5.0.0       | BSP-v5.0.0 | RZ/T2H, RZ/N2H  |                |
+| VLP Version | Tag       | Target          |Notes           |
+| :---------- | :-------- | :---------      |:-------------- |
+| 5.0.0       | BSP-5.0.0 | RZ/T2H, RZ/N2H  |                |
 
 **3. BSP Plus (kernel v6.12-cip):**
-| BSP Plus Version | Tag                 | Target                                           |Notes           |
-| :--------------- | :------------------ | :------------------------------------------------|:-------------- |
-| 3.0              | BSP-v5.0.0          | RZ/G2L, RZ/G2LC, RZ/G2UL, RZ/G3S, RZ/T2H, RZ/N2H |                |
-
+| BSP Plus Version | Tag                | Target                                           |Notes           |
+| :--------------- | :----------------- | :------------------------------------------------|:-------------- |
+| 3.0              | BSP-5.0.0	        | RZ/G2L, RZ/G2LC, RZ/G2UL, RZ/G3S, RZ/T2H, RZ/T2N, RZ/N2H, RZ/G3L |                |
 
 **Note on Versioning:** The VLP versioning scheme indicates that higher numbers represent newer releases (e.g., VLP v4.0.2 is newer than VLP v4.0.0).
 
@@ -90,7 +91,8 @@ You can obtain the complete Yocto build environment from Renesas, or download th
     $ cd $WORK # Ensure you are in your working directory
     $ git clone https://git.yoctoproject.org/poky
     $ cd poky
-    $ git checkout ae2d52758fc2fcb0ed996aa234430464ebf4b310
+    $ git checkout 7e8674996b0164b07e56bc066d0fba790e627061
+    $ git cherry-pick 80593d0ce1 e6cbef9080 e380eea705 bf7d623729 3bcac51eb2 fb693aab03
     $ cd ..
     $
     $ git clone https://git.yoctoproject.org/meta-arm
@@ -100,7 +102,7 @@ You can obtain the complete Yocto build environment from Renesas, or download th
     $
     $ git clone https://github.com/openembedded/meta-openembedded.git
     $ cd meta-openembedded
-    $ git checkout c29a18fa39ede952f3f6108ec007c1906e2d9a0d
+    $ git checkout 89a01c3d9ad1f8fce6aeb4dd0e694cfa28d42099
     $ cd ..
     $
     $ git clone  https://github.com/renesas-rz/meta-renesas.git
@@ -110,7 +112,7 @@ You can obtain the complete Yocto build environment from Renesas, or download th
     $
     $ git clone  https://git.yoctoproject.org/git/meta-virtualization
     $ cd meta-virtualization
-    $ git checkout 9287a355b338361e42027ce371444111a791d64f
+    $ git checkout 17ac21e7d7f6f40a87618b22278b63bcfa14dbf2
     $ cd ..
 ```
 
@@ -157,10 +159,12 @@ Example: MACHINE=smarc-rzg2l bitbake core-image-weston
 |   RZ/V2L    |  rzv2l   | smarc-rzv2l  |minimal, weston |
 |   RZ/G3S    |  rzg3s   | smarc-rzg3s  |minimal         |
 |   RZ/V2H    |  rzv2h   | rzv2h-evk    |minimal, weston |
-|   RZ/G3E    |  rzg3e   | rzg3e-dev    |minimal, weston |
-|   RZ/T2H    |  rzt2h   | rzt2h-dev    |minimal         |
-|   RZ/N2H    |  rzt2h   | rzn2h-dev    |minimal         |
+|   RZ/G3E    |  rzg3e   | smarc-rzg3e  |minimal, weston |
+|   RZ/T2H    |  rzt2h   | rzt2h-evk    |minimal         |
+|   RZ/N2H    |  rzt2h   | rzn2h-evk    |minimal         |
 |   RZ/V2N    |  rzv2n   | rzv2n-evk    |minimal, weston |
+|   RZ/G3L    |  rzg3l   | smarc-rzg3l  |minimal, weston |
+|   RZ/T2N    |  rzt2n   | rzt2n-dev	|minimal	 |
 
 After completing the images for the target machine will be available in the output
 directory _'tmp/deploy/images/\<board name\>'_.
@@ -210,6 +214,17 @@ It is possible to change some build configs by modifying your _local.conf_ file 
   DISTRO_FEATURES:append = " virtualization docker"
   ```
 
+* **ARMv8 Crypto:** Some SoCs enable/disable the ARMv8 crypto extension in `TUNE_FEATURES` by default.
+
+  To include crypto support, ensure the following line is present and uncommented in _local.conf_:
+  ```
+  TUNE_FEATURES:append = " crypto"
+  ```
+  Or remove crypto support, ensure the following line is present and uncommented in _local.conf_:
+  ```
+  TUNE_FEATURES:remove = " crypto"
+  ```
+
 ## Using kas tool to build BSP
 
 Kas provides an easy mechanism to set up and build Yocto BSP projects.
@@ -218,7 +233,7 @@ For command-line usage and kas environment variables, please also refer to the u
 
 Assume $KAS_WORK_DIR is the path of the kas working directory (defaults to the current working directory if not set).
 
-### How to buid with kas command
+### How to build with kas command
 
 **Step 1: Clone meta-renesas in KAS_WORK_DIR**
 
@@ -246,7 +261,7 @@ To specify a download directory, you can use this command instead:
     $ DL_DIR=<download-directory-path> kas build meta-renesas/kas/base.yml:meta-renesas/kas/machines/smarc-rzg2l.yml:meta-renesas/kas/images/core-image-weston.yml
 ```
 
-### How to buid with kas-container command
+### How to build with kas-container command
 
 This method uses a containerized environment for the build.
 
@@ -268,7 +283,7 @@ This method uses a containerized environment for the build.
 Note: Some devices are supported in many BSP version. For example, RZ/G2L board are supported in both VLP v4 and BSP Plus, but with different
 kernel version. Please select the proper kernel version with yml files in kas/misc folder!
 
-### How to buid with kas menu
+### How to build with kas menu
 
 The kas menu command allows for interactive configuration, typically based on _Kconfig_ files if provided by the kas setup.
 
@@ -290,7 +305,7 @@ The kas menu command targets a _Kconfig_ file in the folder _meta-renesas_.
 ```
 
 When the menu appears, continue to select the expected configuration(machine, image, docker option...).
-Then push "Save & Build" button to save the current configuration and build the image. The defaut build folder is
+Then push "Save & Build" button to save the current configuration and build the image. The default build folder is
 *${KAS_WORK_DIR}/build*.
 
 With kas menu, you also can use it to change the configuration when building with kas or kas container.

@@ -1,14 +1,12 @@
 require u-boot-renesas.inc
 
-COMPATIBLE_MACHINE = "(rzg3e-family|rzv2h-family|rzg2l-family|rzg3s-family|rzt2h-family|rzv2n-family)"
+COMPATIBLE_MACHINE = "(rzg2l-family|rzv2h-family|rzv2n-family|rzt2h-family|rzt2n-family|rzg3e-family|rzg3s-family|rzg3l-family)"
 
 UBOOT_URI = "git://github.com/renesas-rz/renesas-u-boot-cip.git;protocol=https;nobranch=1"
-UBOOT_REV:rzg3e-family = "deef73d62a080ba09180fefe3c8b8d08b050c076"
-UBOOT_REV:rzv2h-family = "8e0b7870026f1c7debdc503435fa51bfa3ae7006"
-UBOOT_REV:rzg2l-family = "4eebfbaa4e61f8d3fa0e44ae59449213ffee981c"
-UBOOT_REV:rzg3s-family = "4eebfbaa4e61f8d3fa0e44ae59449213ffee981c"
+UBOOT_REV ?= "0d91af5bb0c3e5f85c6938417c49e4ab5f2dd0ea"
 UBOOT_REV:rzt2h-family = "b39b4cf21a79b8b02bdbe5633cc9d469f6f1cf00"
-UBOOT_REV:rzv2n-family = "bcf29d98547d448776573abe643ecbdcbaa44b7d"
+UBOOT_REV:rzg3l-family = "16e6324c9125c6c99e762214137c47d9d7b3ea7f"
+UBOOT_REV:rzt2n-family = "31c1863dae0ad16fb0adb847dbb193cdac3b545b"
 
 PV="2024.07+git${SRCPV}"
 

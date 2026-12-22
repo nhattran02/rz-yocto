@@ -17,6 +17,9 @@ bool
 config FAMILY_G3S
 bool
 
+config FAMILY_G3L
+bool
+
 config FAMILY_V2H
 bool
 
@@ -24,6 +27,9 @@ config FAMILY_V2N
 bool
 
 config FAMILY_T2H
+bool
+
+config FAMILY_T2N
 bool
 
 menu "Machines"
@@ -130,8 +136,19 @@ choice
 	depends on MACHINE_SMARC-RZG3S
 	default "kas/machines/smarc-rzg3s.yml"
 
+        config MACHINE_SMARC-RZG3L
+        bool "smarc-rzg3l"
+        select FAMILY_G3L
+        help
+                Select the Renesas RZ/G3L reference platform.
+
+        config KAS_INCLUDE_MACHINE_SMARC-RZG3L
+        string
+        depends on MACHINE_SMARC-RZG3L
+        default "kas/machines/smarc-rzg3l.yml"
+
 	config MACHINE_RZT2H-DEV
-	bool "rzt2h-dev"
+	bool "rzt2h-evk"
 	select FAMILY_T2H
 	help
 		Select the Renesas RZ/T2H reference platform
@@ -139,10 +156,10 @@ choice
 	config KAS_INCLUDE_MACHINE_RZT2H-DEV
 	string
 	depends on MACHINE_RZT2H-DEV
-	default "kas/machines/rzt2h-dev.yml"
+	default "kas/machines/rzt2h-evk.yml"
 
 	config MACHINE_RZN2H-DEV
-	bool "rzn2h-dev"
+	bool "rzn2h-evk"
 	select FAMILY_T2H
 	help
 		Select the Renesas RZ/N2H reference platform
@@ -150,7 +167,18 @@ choice
 	config KAS_INCLUDE_MACHINE_RZN2H-DEV
 	string
 	depends on MACHINE_RZN2H-DEV
-	default "kas/machines/rzn2h-dev.yml"
+	default "kas/machines/rzn2h-evk.yml"
+
+	config MACHINE_RZT2N-DEV
+	bool "rzt2n-dev"
+	select FAMILY_T2N
+	help
+		Select the Renesas RZ/T2H reference platform
+
+	config KAS_INCLUDE_MACHINE_RZT2N-DEV
+	string
+	depends on MACHINE_RZT2N-DEV
+	default "kas/machines/rzt2n-dev.yml"
 
 endchoice
 endmenu

@@ -1,6 +1,6 @@
 require trusted-firmware-a-renesas.inc
 
-COMPATIBLE_MACHINE = "(rzg3e-family|rzv2h-family|rzg2l-family|rzg3s-family|rzt2h-family|rzv2n-family)"
+COMPATIBLE_MACHINE = "(rzg2l-family|rzv2h-family|rzv2n-family|rzt2h-family|rzt2n-family|rzg3e-family|rzg3s-family|rzg3l-family)"
 
 LIC_FILES_CHKSUM = "file://${WORKDIR}/git/docs/license.rst;md5=b2c740efedc159745b9b31f88ff03dde"
 PV = "2.10+git${SRCPV}"
@@ -8,12 +8,10 @@ PV = "2.10+git${SRCPV}"
 S = "${WORKDIR}/git"
 
 TFA_URI ?= "git://github.com/renesas-rz/rzg_trusted-firmware-a.git;protocol=https"
-TFA_REV:rzg3e-family = "14edb76fc287f360812eb0cc820a2a60265bebcc"
-TFA_REV:rzv2h-family = "3c83dd6f498574d7e8d029c4b1545f36c6d6e083"
-TFA_REV:rzg2l-family = "f59ed5a31ef6b28200e9ba35fc78a607fdeda6dd"
-TFA_REV:rzg3s-family = "f59ed5a31ef6b28200e9ba35fc78a607fdeda6dd"
+TFA_REV ?= "181ce7f954bdb34cf913a22744074faed5a0f8df"
 TFA_REV:rzt2h-family = "e94828433edd49f9cddf06a6bf45a685b8f84343"
-TFA_REV:rzv2n-family = "4092464fa906c7149590ac09338715f2533e3d1d"
+TFA_REV:rzg3l-family = "c06209f12ff5d3a94e674a7f46fd01ec76356928"
+TFA_REV:rzt2n-family = "a2024b4caaf1451bd40c88d123b4febc0b3b39a9"
 
 SRC_URI = "${TFA_URI};nobranch=1"
 SRCREV = "${TFA_REV}"
@@ -23,7 +21,7 @@ BUILD_DIR .= "/${@'debug' if d.getVar("TFA_DEBUG") == '1' else 'release'}"
 
 EXTRA_OEMAKE:append:rzg2l-family = " FIP_ALIGN=16 ${ECC_FLAGS}"
 EXTRA_OEMAKE:append:rzg3e-family = " PLAT_SYSTEM_SUSPEND=1"
-EXTRA_OEMAKE:append:rzv2n-family = " PLAT_SYSTEM_SUSPEND=1"
+EXTRA_OEMAKE:append:rzg3l-family = " PLAT_SYSTEM_SUSPEND=vbat"
 
 PMIC_BUILD_DIR = "${S}/build_pmic"
 

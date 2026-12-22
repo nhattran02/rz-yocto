@@ -302,10 +302,15 @@ CONF_VERSION = "2"
 # Un-comment a following line to enable the Docker Engine.
 # DISTRO_FEATURES:append = " virtualization docker"
 
-# Un-comment a following line to select RTLinux.
+# Un-comment following lines to select RTLinux.
 # PREFERRED_PROVIDER_virtual/kernel = "linux-renesas-rt"
+# PREFERRED_VERSION_linux-renesas-rt = "6.12%"
 
+# Select the linux version: v6.12
 PREFERRED_VERSION_linux-renesas = "6.12%"
+
+# Select the linux-libc-headers version: v6.12
+PREFERRED_VERSION_linux-libc-headers = "6.12"
 
 # Configuration for ECC (Only support for RZ/G2L Series and RZ/V2L)
 #
@@ -315,3 +320,15 @@ PREFERRED_VERSION_linux-renesas = "6.12%"
 #  - ERR_DETECT_CORRECT : Setting enable ECC DDR, add single bit error correction multibit detection
 #
 #ECC_MODE = "ENABLE"
+
+#
+# ARM crypto extension control (generic, vendor-neutral)
+#
+# Enable or disable the ARMv8 crypto extension in TUNE_FEATURES.
+# The crypto feature is enabled by default and can be remove/append
+# explicitly to avoid unintended ABI or performance changes.
+#
+# Remove crypto by un-comment below line:
+# TUNE_FEATURES:remove = " crypto"
+# Enable crypto by un-comment below line:
+# TUNE_FEATURES:append = " crypto"

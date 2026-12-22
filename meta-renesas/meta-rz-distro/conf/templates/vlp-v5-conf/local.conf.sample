@@ -299,12 +299,47 @@ LICENSE_FLAGS_ACCEPTED = " \
 # this doesn't mean anything to you.
 CONF_VERSION = "2"
 
+# Uncomment the following lines to support Broadcom/Cypress BCM4373 Wi-Fi module
+# on the RZ/G3L Smarc EVK via M.2 PCIe/SDIO slot on the SMARC Carrier-II
+#IMAGE_INSTALL:append = " linux-firmware-bcm4373"
+#IMAGE_INSTALL:append = " kernel-module-brcmfmac kernel-module-brcmutil kernel-module-brcmfmac-cyw"
+#MACHINE_FEATURES:append = " wifi bluetooth"
+
 # Un-comment a following line to enable the Docker Engine.
 # DISTRO_FEATURES:append = " virtualization docker"
 
-# Un-comment a following line to select RTLinux.
+# Un-comment following lines to select RTLinux.
 # PREFERRED_PROVIDER_virtual/kernel = "linux-renesas-rt"
+# PREFERRED_VERSION_linux-renesas-rt = "6.12%"
 
-# Select the linux version: v6.1 or v6.12
-#PREFERRED_VERSION_linux-renesas = "6.1%"
+# Select the linux version: v6.12
 PREFERRED_VERSION_linux-renesas = "6.12%"
+
+# Select the linux-libc-headers version: v6.12
+PREFERRED_VERSION_linux-libc-headers = "6.12"
+
+#
+# ARM crypto extension control (generic, vendor-neutral)
+#
+# Enable or disable the ARMv8 crypto extension in TUNE_FEATURES.
+# The crypto feature is enabled by default and can be remove/append
+# explicitly to avoid unintended ABI or performance changes.
+#
+# Remove crypto by un-comment below line:
+# TUNE_FEATURES:remove = " crypto"
+# Enable crypto by un-comment below line:
+# TUNE_FEATURES:append = " crypto"
+
+# Configuration for ECC
+# Add ecc to MACHINE_FEATURES to configure DRAM for ECC usage,
+# ECC_MODE : Full, Full Dual, Full Single, Partial
+#  - Full : DRAM is configured for FULL ECC support, half of memory is reduced for storing ECC code
+#           Default is Full Single for RZ/G2N, Full Dual RZ/G2H
+#  - Full Dual : DRAM is configured for FULL ECC Dual channel support, half of memory is reduced for storing ECC code
+#                Use only for RZ/G2H
+#  - Full Single: DRAM is configured for FULL ECC Single channel support, half of memory is reduced for storing ECC code
+#                 Use only for RZ/G2N and RZ/G2H
+#  - Partial: Manual add/remove ECC area by u-boot command (Default mode)
+# Example of setting:
+#MACHINE_FEATURES:append = " ecc"
+#ECC_MODE = "Partial"

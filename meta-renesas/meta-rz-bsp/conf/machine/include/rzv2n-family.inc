@@ -1,11 +1,10 @@
 require conf/machine/include/soc-family.inc
 SOC_FAMILY = "rzv2n-family:mali-family"
 
-MACHINE_FEATURES = "opengles opencl mali-g31"
+MACHINE_FEATURES = "opengles opencl mali-g31 hwh264dec hwh264enc hwh265dec hwh265enc"
 
 # Linux kernel configuration
 PREFERRED_PROVIDER_virtual/kernel ?= "linux-renesas"
-PREFERRED_VERSION_linux-renesas ?= "6.1%"
 KERNEL_IMAGETYPE ?= "Image"
 
 # Wic image offset
