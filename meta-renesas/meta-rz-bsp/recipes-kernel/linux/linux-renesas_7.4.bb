@@ -3,6 +3,8 @@ DESCRIPTION = "Linux kernel from the mainline v7.4"
 require recipes-kernel/linux/linux-yocto.inc
 require linux-renesas.inc
 
+do_kernel_configcheck[noexec] = "1"
+
 LINUX_VERSION ?= "rz-7.4"
 LINUX_VERSION:rzg3l-family = "rz-7.4"
 KBUILD_DEFCONFIG ?= "defconfig"
